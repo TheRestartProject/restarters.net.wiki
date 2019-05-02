@@ -160,7 +160,6 @@ e.g.
 #### Payload
 
 ``` json
-[
   {
     "id": 1,
     "name": "Restart HQ",
@@ -200,7 +199,6 @@ e.g.
       "co2_equivalence_visualisation": "https://restarters.net/outbound/info/group/1/manufacture"
     }
   }
-]
 ```
 
 ## Individual events
