@@ -39,6 +39,7 @@ Changes that have been tested and signed off by QA are merged from `dev2` to `ma
   - when to create this?  
     - technically just before release, so maybe end of Monday before sprint finishes
 - when `release/X.X.X` branch is ready, merge it in to `master`
+    - tag it with with a version number
     - then delete the `release/X.X.X` branch
 - although git flow doesn't say anything about pushing to production, it would appear as if deployments are from from master
   - we should maybe remove the `production`, although I'm tempted to keep that as the place where we do npm build / composer installs while those are still in the source tree
