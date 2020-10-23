@@ -17,7 +17,7 @@ Bugs and features are submitted via pull requests:
 
 # Deployment
 
-Changes that have been tested and signed off by QA are merged from `dev2` to `master`, then merged from `master` to `production`, by Neil.
+Changes that have been tested and signed off by QA are merged from `dev2` to `master`, then merged from `master` to `production`.
 
 `production` branch is pushed to live environment via a git push to the `live` remote.  See Server & Deployment details for more info.
 
