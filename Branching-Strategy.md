@@ -24,7 +24,7 @@ We use hotfix branches off of master for this.
 - when done, merged into `master` and `develop`
 - and push to production too, if critical
 
-# Deployment
+# Releases/Deployment
 
 ## Current
 Changes that have been tested and signed off by QA are merged from `dev2` to `master`, then merged from `master` to `production`.
