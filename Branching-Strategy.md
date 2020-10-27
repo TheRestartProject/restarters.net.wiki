@@ -23,7 +23,7 @@ If you have write access to the repo.
 
 ### External
 
-- via fork and pull request
+- via fork and pull request - see [Forking Workflow](https://www.atlassian.com/git/tutorials/comparing-workflows/forking-workflow).
 
 ## Urgent bugs
 
