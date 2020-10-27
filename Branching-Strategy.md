@@ -26,30 +26,42 @@ We use hotfix branches off of master for this.
 
 # Releases/Deployment
 
-## Current
-Changes that have been tested and signed off by QA are merged from `dev2` to `master`, then merged from `master` to `production`.
+## New approach based on git flow
+- changes completed and signed off in `dev2` go into a release branch for the sprint
+  - named `release/X.X.X`
+  - this is created just before the end of the sprint, e.g. end of Monday before sprint finishes
+  - only bug fixes and things related to release management done on this branch
 
-`production` branch is pushed to live environment via a git push to the `live` remote.  See Server & Deployment details for more info.
+```
+git checkout dev2
+git checkout -b release/X.X.X
+git push --set-upstream origin release/X.X.X
+```
 
-## To incorporate git flow...
-
-- in terms of feature and hotfixes, nothing changes
-- changes completed and signed off from `dev2` would go into a release branch for the sprint
-  - named `release/X.X.X` 
-  - when to create this?  
-    - technically just before release, so maybe end of Monday before sprint finishes
 - when `release/X.X.X` branch is ready, merge it in to `master`
-    - tag it with with a version number
+    - tag it with with the version number
     - then delete the `release/X.X.X` branch
+
+```
+git checkout master
+git merge release/X.X.X
+TODO: ...tag
+TODO: ...delete
+```
+
 - although git flow doesn't say anything about pushing to production, it would appear as if deployments are from from master
   - we should maybe remove the `production`, although I'm tempted to keep that as the place where we do npm build / composer installs while those are still in the source tree
+- `production` branch is pushed to live environment via a git push to the `live` remote.  See Server & Deployment details for more info.
+
+## Old
+Changes that have been tested and signed off by QA are merged from `dev2` to `master`, then merged from `master` to `production`.
 
 
 # TODO
 
-- rename `dev2` to `develop`
-- introduce the `release` branch into the process
-- Review if we want to do rebasing
+- [ ] rename `dev2` to `develop`
+- [X] introduce the `release` branch into the process
+- [ ] Review if we want to do rebasing
   - "Utilizing git rebase during the review and merge stages of a feature branch will create enforce a cohesive Git history of feature merges." (https://www.atlassian.com/git/tutorials/comparing-workflows/feature-branch-workflow)
   - "But, if you’re partial to a linear history, it’s possible to rebase the feature onto the tip of master before executing the merge, resulting in a fast-forward merge." (https://www.atlassian.com/git/tutorials/comparing-workflows/feature-branch-workflow)
-- git flow doesn't say anything about how to manage QA of multiple feature branches at once
+- [ ] git flow doesn't say anything about how to manage QA of multiple feature branches at once
