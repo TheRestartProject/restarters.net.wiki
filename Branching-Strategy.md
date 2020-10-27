@@ -6,9 +6,13 @@ We are currently using a [Git Feature Branch Workflow](https://www.atlassian.com
 
 ## Features and non-urgent bugs
 
-Bugs and features are submitted via pull requests:
+Bugs and features are submitted via pull requests.
 
-- Developer creates a fork of the `dev2` branch.
+### Internal
+
+If you have write access to the repo.
+
+- Developer creates a branch off of the `dev2` branch.
 - Naming
   - begins with the name of the story in Jira, e.g DOT-1234, following by an underscore, following by short text reasonably indicative of which issue it relates to, in plain english.  
   - e.g. `DOT-1346_safari-timepicker`
@@ -16,6 +20,10 @@ Bugs and features are submitted via pull requests:
   - Code review discussion takes place on the PR.
   - Review requested from relevant other dev
 - When code review complete, merged in to the `dev2` branch and then pushed to testing environment for feature testing.
+
+### External
+
+- via fork and pull request
 
 ## Urgent bugs
 
@@ -41,12 +49,15 @@ git push --set-upstream origin release/X.X.X
 - when `release/X.X.X` branch is ready, merge it in to `master`
     - tag it with with the version number
     - then delete the `release/X.X.X` branch
+    - master merged in to dev2 (to pick up any changes that were made only on the release branch)
 
 ```
 git checkout master
 git merge release/X.X.X
 TODO: ...tag
 TODO: ...delete
+git checkout dev2
+git merge master
 ```
 
 - although git flow doesn't say anything about pushing to production, it would appear as if deployments are from from master
