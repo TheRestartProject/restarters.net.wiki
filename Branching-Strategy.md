@@ -6,7 +6,7 @@ We are currently using a [Git Feature Branch Workflow](https://www.atlassian.com
 
 ## Features and non-urgent bugs
 
-Bugs and features are submitted via pull requests.
+Features and bug fixes are worked on on branches, and submitted via pull requests.
 
 ### Internal
 
