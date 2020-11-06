@@ -4,7 +4,7 @@ These are our dev docs for building the Restarters.net applications.
 
 If you're interested in documentation on *using* Restarters.net, please see our [user guides](https://talk.restarters.net/c/help/user-guides/23).
 
-- [Dev setup](https://github.com/TheRestartProject/restarters.net/wiki/Installation)
+- [Installation/Dev setup](https://github.com/TheRestartProject/restarters.net/wiki/Installation).
 - [Branching strategy](https://github.com/TheRestartProject/restarters.net/wiki/Branching-Strategy).
 - [Development history](https://github.com/TheRestartProject/restarters.net/wiki/Development-History).
 - [Tech debt laundry list](https://github.com/TheRestartProject/restarters.net/wiki/Tech-debt-laundry-list).
