@@ -23,6 +23,21 @@ At some point this may result in a complete client-side app - but not yet.
 * Avoid use of `$props` as it leads to an unclear component interface.
 * Bear in mind the [Law of Demeter](https://en.wikipedia.org/wiki/Law_of_Demeter).  A component can reasonably expect its children or grandchildren to need access to data, and so it makes sense to pass it down through props.  But beyond that, all is shrouded in darkness.  If there is data which random components might need to access, put it in in a store.
 
+Vuex stores don't support Map (they will in Vue3).  This means that you often choose between:
+* An array, where you have an ordered list.
+* An object, where you have objects indexed by id.
+* Avoid rolling your own versions of Map if at all possible.  For example it's OK to use a computed property to sort data extracted from the store.  They're pretty fast for the amount of data we're dealing with.
+
+# When to use another component
+
+Some considerations.
+* It's harder to disentangle things into components later, so if something has significant logic, err on the side of creating a sub-component.  
+* If you are using the same logic in two components, then definitely extract that into a sub-component.
+* They're more efficient than you think, and using more components reduces the amount of re-rendering that needs to happen.
+* If something is inside a v-for, the default should be to use a component.
+* If you have shared JS logic, use a mixin.
+* Extending components is rare. 
+
 # Infinite scroll techniques
 
 Pages which load lots of data can be slow to render.  This is usually because of the hit of inserting many elements into the DOM.  The cost of passing data from the server and parsing the JSON encoded version is generally OK for the amount of data in this project (hundreds of items).
@@ -30,7 +45,3 @@ Pages which load lots of data can be slow to render.  This is usually because of
 There are a complete of ways to make pages load faster where they have lots of data.
 1. Use vue-infinite-loading.  The data is in memory, but you use a counter which is incremented in the `loadMore` callback and which determines (via a computed property) how much is used in the template.  This means only the data that is needed to be visible is loaded into the DOM.  This particularly speeds page load.
 2. Use a background timer.  Again use a counter, but run it on a short timer until the all the data is loaded.  One example of this is use of Bootstrap's b-table, where in order for the filtering to work all the data has to be passed into the component, even though it may not be visible on screen.  This approach means that the page loads rapidly and then sorts itself out in the background without hanging the browser.
-
-More components, use components until
-Passing props down through multiple components vs $props, Law of Demeter
-Arrays and Objects in strores, use of computed props for sorting.
