@@ -11,7 +11,7 @@ We are migrating incrementally from blade templates to Vue.
 `      <div class="vue-placeholder vue-placeholder-large">
          <div class="vue-placeholder-content">@lang('partials.loading')...</div>
        </div>`
-* Data is passed from the controller into the blade template and hence into the Vue component as props, JSON-encoded unless primitive. 
+* There isn't a full API which would allow the client to get data.  Data is typically passed from the controller into the blade template and hence into the Vue component as props, JSON-encoded unless primitive. 
 * Top-level Vue page components generally then put the initial data into a suitable Vuex store.
 
 At some point this may result in a complete client-side app - but not yet.
