@@ -1,4 +1,4 @@
-* API
+# API
 
 When calling the Discourse API, you can call it in three ways:
 
