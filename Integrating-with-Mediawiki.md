@@ -8,6 +8,10 @@ If enabled, when logging in to Restarters, users are automatically created an ac
 - `WIKI_URL` points at your local MediaWiki install
 - `WIKI_APIUSER` and `WIKI_APIPASSWORD` set to match that of a user on MediaWiki that has `administrator` role
 
+## Logging in 
+
+If the automatic log in is being problematic, and you just want to log in to see how something looks when authenticated, you can log in direct at /Special:UserLogin.
+
 ## MediaWiki config
 
 - the domain at which you install MediaWiki should match that of the Laravel application plus a subdomain of `wiki`
