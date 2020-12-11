@@ -58,3 +58,5 @@ If enabled, when logging in to Restarters, users are automatically created an ac
 6. cd /var/www/html/maintenance
 7. php update.php
 8. Connect to wiki on http://localhost:8080/
+
+Might need to go to SpecialPages login as SSO won't work.
