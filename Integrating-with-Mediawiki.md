@@ -1,6 +1,6 @@
 Restarters can integrate with a MediaWiki installation.
 
-If enabled, when logging in to Restarters, users are automatically created an account, and/or logged in to, the MediaWiki install.
+If enabled, when logging in to Restarters, users are automatically created an account on, and/or logged in to, the MediaWiki install.
 
 ## .env settings required
 
