@@ -61,6 +61,16 @@ If the automatic log in is being problematic, and you just want to log in to see
 5. docker exec -it <wiki container> bash
 6. cd /var/www/html/maintenance
 7. php update.php
-8. Connect to wiki on http://localhost:8080/
+8. cd ..
+9. cp composer.local.json-sample composer.local.json
+10. apt-get update ; apt-get install vim wget
+11. Edit composer.local.json and 
+`{`
+  `"require": {`
+     `"mediawiki/chameleon-skin": "2.1.0"`
+  `}`
+`}`
+12. wget https://getcomposer.org/composer-1.phar ; mv composer-1.phar composer.phar
+12. Connect to wiki on http://localhost:8080/
 
 Might need to go to SpecialPages login as SSO won't work.
