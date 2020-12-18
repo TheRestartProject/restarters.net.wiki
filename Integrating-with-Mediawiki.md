@@ -188,4 +188,4 @@ CMD ["apache2-foreground"]
 17. set $wgDefaultSkin = "chameleon", $wgArticlePath = $wgScriptPath.'/index.php/$1'; add wfLoadSkin('chameleon'), set $egChameleonLayoutFile = __DIR__.'/skins/chameleon/layouts/body.xml';
 18. tar up the extensions folder from the live server and extract it in your container.
 
-Might need to go to SpecialPages login as SSO won't work.
+To log in, you need to go to http://localhost:8080/index.php/Special:UserLogin as SSO won't work.
