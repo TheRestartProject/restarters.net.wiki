@@ -22,37 +22,142 @@ If the automatic log in is being problematic, and you just want to log in to see
 
 1. Create a mediawiki.yml file containing this:
 
-`    # MediaWiki with MariaDB`
-    `#`
-    `# Access via "http://localhost:8080"`
-    `#   (or "http://$(docker-machine ip):8080" if using docker-machine)`
-    `version: '3'`
-    `services:`
-      `mediawiki:`
-        `image: mediawiki`
-        `restart: always`
-        `ports:`
-          `- 8080:80`
-        `links:`
-          `- database`
-        `volumes:`
-          `- /var/www/html/images`
-          `# After initial setup, download LocalSettings.php to the same directory as`
-          `# this yaml and uncomment the following line and use compose to restart`
-          `# the mediawiki service`
-          `# - ./LocalSettings.php:/var/www/html/LocalSettings.php`
-      `database:`
-        `image: mariadb`
-        `restart: always`
-        `environment:`
-          `# @see https://phabricator.wikimedia.org/source/mediawiki/browse/master/includes/DefaultSettings.php`
-          `MYSQL_DATABASE: my_wiki`
-          `MYSQL_USER: wikiuser`
-          `MYSQL_PASSWORD: example`
-          `MYSQL_RANDOM_ROOT_PASSWORD: 'yes'`
+```
+# MediaWiki with MariaDB
+#
+# Access via "http://localhost:8080"
+#   (or "http://$(docker-machine ip):8080" if using docker-machine)
+version: '3'
+services:
+  mediawiki:
+    build: .
+    restart: always
+    ports:
+      - 8080:80
+    links:
+      - database
+    volumes:
+      - /var/www/html/images
+      # After initial setup, download LocalSettings.php to the same directory as
+      # this yaml and uncomment the following line and use compose to restart
+      # the mediawiki service
+      # - ./LocalSettings.php:/var/www/html/LocalSettings.php
+  database:
+    image: mariadb
+    restart: always
+    environment:
+      # @see https://phabricator.wikimedia.org/source/mediawiki/browse/master/includes/DefaultSettings.php
+      MYSQL_DATABASE: my_wiki
+      MYSQL_USER: wikiuser
+      MYSQL_PASSWORD: example
+      MYSQL_RANDOM_ROOT_PASSWORD: 'yes'
+```
 
+Create a Dockerfile containing this:
+
+```
+FROM php:7.2-apache
+
+# System dependencies
+RUN set -eux; \
+	\
+	apt-get update; \
+	apt-get install -y --no-install-recommends \
+		git \
+		librsvg2-bin \
+		imagemagick \
+		# Required for SyntaxHighlighting
+		python3 \
+	; \
+	rm -rf /var/lib/apt/lists/*
+
+# Install the PHP extensions we need
+RUN set -eux; \
+	\
+	savedAptMark="$(apt-mark showmanual)"; \
+	\
+	apt-get update; \
+	apt-get install -y --no-install-recommends \
+		libicu-dev \
+	; \
+	\
+	docker-php-ext-install -j "$(nproc)" \
+		intl \
+		mbstring \
+		mysqli \
+		opcache \
+	; \
+	\
+	pecl install APCu-5.1.18; \
+	docker-php-ext-enable \
+		apcu \
+	; \
+	\
+	# reset apt-mark's "manual" list so that "purge --auto-remove" will remove all build dependencies
+	apt-mark auto '.*' > /dev/null; \
+	apt-mark manual $savedAptMark; \
+	ldd "$(php -r 'echo ini_get("extension_dir");')"/*.so \
+		| awk '/=>/ { print $3 }' \
+		| sort -u \
+		| xargs -r dpkg-query -S \
+		| cut -d: -f1 \
+		| sort -u \
+		| xargs -rt apt-mark manual; \
+	\
+	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; \
+	rm -rf /var/lib/apt/lists/*
+
+
+# set recommended PHP.ini settings
+# see https://secure.php.net/manual/en/opcache.installation.php
+RUN { \
+		echo 'opcache.memory_consumption=128'; \
+		echo 'opcache.interned_strings_buffer=8'; \
+		echo 'opcache.max_accelerated_files=4000'; \
+		echo 'opcache.revalidate_freq=60'; \
+	} > /usr/local/etc/php/conf.d/opcache-recommended.ini
+
+# SQLite Directory Setup
+RUN set -eux; \
+	mkdir -p /var/www/data; \
+	chown -R www-data:www-data /var/www/data
+
+# Version
+ENV MEDIAWIKI_MAJOR_VERSION 1.31
+ENV MEDIAWIKI_VERSION 1.31.10
+
+# MediaWiki setup
+RUN set -eux; \
+	fetchDeps=" \
+		gnupg \
+		dirmngr \
+	"; \
+	apt-get update; \
+	apt-get install -y --no-install-recommends $fetchDeps; \
+	\
+	curl -fSL "https://releases.wikimedia.org/mediawiki/${MEDIAWIKI_MAJOR_VERSION}/mediawiki-${MEDIAWIKI_VERSION}.tar.gz" -o mediawiki.tar.gz; \
+	curl -fSL "https://releases.wikimedia.org/mediawiki/${MEDIAWIKI_MAJOR_VERSION}/mediawiki-${MEDIAWIKI_VERSION}.tar.gz.sig" -o mediawiki.tar.gz.sig; \
+	export GNUPGHOME="$(mktemp -d)"; \
+# gpg key from https://www.mediawiki.org/keys/keys.txt
+	gpg --batch --keyserver ha.pool.sks-keyservers.net --recv-keys \
+		D7D6767D135A514BEB86E9BA75682B08E8A3FEC4 \
+		441276E9CCD15F44F6D97D18C119E1A64D70938E \
+		F7F780D82EBFB8A56556E7EE82403E59F9F8CD79 \
+		1D98867E82982C8FE0ABC25F9B69B3109D3BB7B0 \
+	; \
+	gpg --batch --verify mediawiki.tar.gz.sig mediawiki.tar.gz; \
+	tar -x --strip-components=1 -f mediawiki.tar.gz; \
+	gpgconf --kill all; \
+	rm -r "$GNUPGHOME" mediawiki.tar.gz.sig mediawiki.tar.gz; \
+	chown -R www-data:www-data extensions skins cache images; \
+	\
+	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false $fetchDeps; \
+	rm -rf /var/lib/apt/lists/*
+
+CMD ["apache2-foreground"]
+```
 2. docker-compose -f mediawiki.yml up
-3. Go to http://localhost:8080 and go through setup.  More detail required here, but use the details above and a username of your choice.
+3. Go to http://localhost:8080 and go through setup.  Use the defaults except for database of 'database', database username of 'wikiuser' and a password of 'example'.
 4. This will give you a LocalSettings.php.  Make sure it has database prefix of mw_
 3. Copy and decrypt an SQL backup of the wiki, e.g. to wiki.sql.
 4. docker cp wiki.sql <DB container>:/tmp/
