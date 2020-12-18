@@ -157,25 +157,32 @@ RUN set -eux; \
 CMD ["apache2-foreground"]
 ```
 2. docker-compose -f mediawiki.yml up
-3. Go to http://localhost:8080 and go through setup.  Use the defaults except for database of 'database', database username of 'wikiuser' and a password of 'example'.
-4. This will give you a LocalSettings.php.  Make sure it has database prefix of mw_
-3. Copy and decrypt an SQL backup of the wiki, e.g. to wiki.sql.
-4. docker cp wiki.sql <DB container>:/tmp/
-5. docker exec -it <DB container> bash
-6. mysql -u wikiuser -p my_wiki < /tmp/wiki.sql
-5. docker exec -it <wiki container> bash
-6. cd /var/www/html/maintenance
-7. php update.php
-8. cd ..
-9. cp composer.local.json-sample composer.local.json
-10. apt-get update ; apt-get install vim wget
-11. Edit composer.local.json and 
-`{`
-  `"require": {`
-     `"mediawiki/chameleon-skin": "2.1.0"`
-  `}`
-`}`
-12. wget https://getcomposer.org/composer-1.phar ; mv composer-1.phar composer.phar
-12. Connect to wiki on http://localhost:8080/
+3. Go to http://localhost:8080 and go through setup.  Use the defaults except for 
+# database of 'database'
+# database username of 'wikiuser'
+# database password of 'example'
+# name of wiki 'Restart Project'
+# Administrator account - provide your own details
+4. This will give you a LocalSettings.php.  Edit it and set $wgDBprefix to "mw_".  
+5. docker cp "LocalSettings.php" restart_mediawiki_1:/var/www/html/
+6. Copy and decrypt an SQL backup of the wiki, e.g. to wiki.sql.
+7. docker cp wiki.sql <DB container>:/tmp/
+8. docker exec -it <DB container> bash
+9. mysql -u wikiuser -p my_wiki < /tmp/wiki.sql
+10. Check that the wiki appears with some contents and the default skin at http://localhost:8080/
+11. Copy the wiki-restarters-skin project using docker cp .\ <wiki container>:/var/www/html/skins/Chameleon/
+10. docker exec -it <wiki container> bash
+11. apt-get update ; apt-get install vim wget
+12. vi LocalSettings.php and set $wgDefaultSkin = "chameleon", and add wfLoadSkin('Chameleon');
+13. Edit composer.local.json and set it to:
+```
+{
+  "require": {
+     "mediawiki/chameleon-skin": "2.1.0"
+  }
+}
+```
+14. wget https://getcomposer.org/composer-1.phar ; mv composer-1.phar composer.phar; php composer.phar install
+15. Connect to wiki on http://localhost:8080/
 
 Might need to go to SpecialPages login as SSO won't work.
