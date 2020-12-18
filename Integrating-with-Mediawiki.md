@@ -158,11 +158,11 @@ CMD ["apache2-foreground"]
 ```
 2. docker-compose -f mediawiki.yml up
 3. (Can probably cut out some steps and go straight to restoring DB and copying LocalSettings) Go to http://localhost:8080 and go through setup.  Use the defaults except for 
-# database of 'database'
-# database username of 'wikiuser'
-# database password of 'example'
-# name of wiki 'Restarters Wiki'
-# Administrator account - provide your own details
+- database of 'database'
+- database username of 'wikiuser'
+- database password of 'example'
+- name of wiki 'Restarters Wiki'
+- Administrator account - provide your own details
 4. This will give you a LocalSettings.php.  Edit it and set $wgDBprefix to "mw_".  
 5. docker cp "LocalSettings.php" restart_mediawiki_1:/var/www/html/
 6. Copy and decrypt an SQL backup of the wiki, e.g. to wiki.sql.
