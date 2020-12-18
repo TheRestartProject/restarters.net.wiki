@@ -157,11 +157,11 @@ RUN set -eux; \
 CMD ["apache2-foreground"]
 ```
 2. docker-compose -f mediawiki.yml up
-3. Go to http://localhost:8080 and go through setup.  Use the defaults except for 
+3. (Can probably cut out some steps and go straight to restoring DB and copying LocalSettings) Go to http://localhost:8080 and go through setup.  Use the defaults except for 
 # database of 'database'
 # database username of 'wikiuser'
 # database password of 'example'
-# name of wiki 'Restart Project'
+# name of wiki 'Restarters Wiki'
 # Administrator account - provide your own details
 4. This will give you a LocalSettings.php.  Edit it and set $wgDBprefix to "mw_".  
 5. docker cp "LocalSettings.php" restart_mediawiki_1:/var/www/html/
@@ -183,6 +183,8 @@ CMD ["apache2-foreground"]
 }
 ```
 14. wget https://getcomposer.org/composer-1.phar ; mv composer-1.phar composer.phar; php composer.phar install
-15. Connect to wiki on http://localhost:8080/
+15. Connect to wiki on http://localhost:8080/ - now has some plausible content but the theme is still wrong.
+16. Copy https://github.com/TheRestartProject/wiki-utils/tree/master/deployment/LocalSettings.example.php to LocalSettings.php.  Correct any syntax errors and copy the $wgDB* settings from the version you installed.
+17. tar up the extensions folder from the live server and extract it in your container.
 
 Might need to go to SpecialPages login as SSO won't work.
