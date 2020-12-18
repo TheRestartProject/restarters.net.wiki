@@ -173,7 +173,7 @@ CMD ["apache2-foreground"]
 11. Copy the wiki-restarters-skin project using docker cp .\ <wiki container>:/var/www/html/skins/Chameleon/
 10. docker exec -it <wiki container> bash
 11. apt-get update ; apt-get install vim wget unzip
-12. vi LocalSettings.php and set $wgDefaultSkin = "chameleon", and add wfLoadSkin('Chameleon');
+12. vi LocalSettings.php and set $wgDefaultSkin = "Chameleon", and add wfLoadSkin('Chameleon');
 13. Edit composer.local.json and set it to:
 ```
 {
