@@ -185,7 +185,8 @@ CMD ["apache2-foreground"]
 14. Connect to wiki on http://localhost:8080/ - now has some plausible content but the theme is still wrong.
 15. Copy https://github.com/TheRestartProject/wiki-utils/tree/master/deployment/LocalSettings.example.php to LocalSettings.php.  
 16. Correct any syntax errors and copy the $wgDB* settings from the version you installed.
-17. set $wgDefaultSkin = "chameleon", $wgArticlePath = $wgScriptPath.'/index.php/$1'; add wfLoadSkin('chameleon'), set $egChameleonLayoutFile = __DIR__.'/skins/chameleon/layouts/body.xml';, set $gCookieDomain = "localhost";
+17. set $wgDefaultSkin = "chameleon", $wgArticlePath = $wgScriptPath.'/index.php/$1'; add wfLoadSkin('chameleon'), set $egChameleonLayoutFile = __DIR__.'/skins/chameleon/layouts/body.xml';, set $gCookieDomain = "restarters.test";
 18. tar up the extensions folder from the live server and extract it in your container.
+19. Set wiki.restarters.test to 127.0.0.1 in your hosts file.
 
 To log in, you need to go to http://localhost:8080/index.php/Special:UserLogin as SSO won't work.
