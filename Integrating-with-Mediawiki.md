@@ -173,8 +173,7 @@ CMD ["apache2-foreground"]
 11. Copy the wiki-restarters-skin project using docker cp .\ <wiki container>:/var/www/html/skins/Chameleon/
 10. docker exec -it <wiki container> bash
 11. apt-get update ; apt-get install vim wget unzip
-12. vi LocalSettings.php and set $wgDefaultSkin = "chameleon", and add wfLoadSkin('chameleon'), $egChameleonLayoutFile = __DIR__.'/skins/chameleon/layouts/body.xml';
-13. Edit composer.local.json and set it to:
+12. Edit composer.local.json and set it to:
 ```
 {
   "require": {
@@ -182,9 +181,11 @@ CMD ["apache2-foreground"]
   }
 }
 ```
-14. wget https://getcomposer.org/composer-1.phar ; mv composer-1.phar composer.phar; php composer.phar install
-15. Connect to wiki on http://localhost:8080/ - now has some plausible content but the theme is still wrong.
-16. Copy https://github.com/TheRestartProject/wiki-utils/tree/master/deployment/LocalSettings.example.php to LocalSettings.php.  Correct any syntax errors and copy the $wgDB* settings from the version you installed.
-17. tar up the extensions folder from the live server and extract it in your container.
+13. wget https://getcomposer.org/composer-1.phar ; mv composer-1.phar composer.phar; php composer.phar install
+14. Connect to wiki on http://localhost:8080/ - now has some plausible content but the theme is still wrong.
+15. Copy https://github.com/TheRestartProject/wiki-utils/tree/master/deployment/LocalSettings.example.php to LocalSettings.php.  
+16. Correct any syntax errors and copy the $wgDB* settings from the version you installed.
+17. set $wgDefaultSkin = "chameleon", and add wfLoadSkin('chameleon'), $egChameleonLayoutFile = __DIR__.'/skins/chameleon/layouts/body.xml';
+18. tar up the extensions folder from the live server and extract it in your container.
 
 Might need to go to SpecialPages login as SSO won't work.
