@@ -62,12 +62,7 @@ git checkout dev2
 git merge master
 ```
 
-- although git flow doesn't say anything about pushing to production, it would appear as if deployments are from from master
-  - we should maybe remove the `production`, although I'm tempted to keep that as the place where we do npm build / composer installs while those are still in the source tree
-- `production` branch is pushed to live environment via a git push to the `live` remote.  See Server & Deployment details for more info.
-
-## Old
-Changes that have been tested and signed off by QA are merged from `dev2` to `master`, then merged from `master` to `production`.
+## Pushing to production
 
 ```
 git checkout production
@@ -78,6 +73,12 @@ git commit -m "Build assets"
 git push origin production
 git push live production
 ```
+
+- although git flow doesn't say anything about pushing to production, it would appear as if deployments are from from master
+  - we should maybe remove the `production`, although I'm tempted to keep that as the place where we do npm build / composer installs while those are still in the source tree
+- `production` branch is pushed to live environment via a git push to the `live` remote.  See Server & Deployment details for more info.
+
+
 
 # TODO
 
