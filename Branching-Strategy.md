@@ -69,10 +69,19 @@ git merge master
 ## Old
 Changes that have been tested and signed off by QA are merged from `dev2` to `master`, then merged from `master` to `production`.
 
+```
+git checkout production
+git merge master
+npm run prod
+git add public resources
+git commit -m "Build assets"
+git push origin production
+git push live production
+```
 
 # TODO
 
-- [ ] rename `dev2` to `develop`
+- [ ] IN PROGRESS rename `dev2` to `develop`
 - [X] introduce the `release` branch into the process
 - [ ] Review if we want to do rebasing
   - "Utilizing git rebase during the review and merge stages of a feature branch will create enforce a cohesive Git history of feature merges." (https://www.atlassian.com/git/tutorials/comparing-workflows/feature-branch-workflow)
