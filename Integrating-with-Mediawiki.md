@@ -18,7 +18,7 @@ If the automatic log in is being problematic, and you just want to log in to see
   - this ensures that the session cookie can be set to log you in
 - see https://github.com/therestartproject/wiki-utils for more info
 
-## Running with Docker.
+## Running MediaWiki with Docker
 
 1. Create a mediawiki.yml file containing this:
 
@@ -158,17 +158,21 @@ CMD ["apache2-foreground"]
 ```
 2. docker-compose -f mediawiki.yml up
 3. (Can probably cut out some steps and go straight to restoring DB and copying LocalSettings) Go to http://localhost:8080 and go through setup.  Use the defaults except for 
-- database of 'database'
+- database host of 'database'
+- database name of 'my_wiki'
+- database table prefix of 'mw_'
 - database username of 'wikiuser'
 - database password of 'example'
 - name of wiki 'Restarters Wiki'
 - Administrator account - provide your own details
-4. This will give you a LocalSettings.php.  Edit it and set $wgDBprefix to "mw_".  
+4. This will give you a LocalSettings.php.  
 5. docker cp "LocalSettings.php" restart_mediawiki_1:/var/www/html/
 6. Copy and decrypt an SQL backup of the wiki, e.g. to wiki.sql.
 7. docker cp wiki.sql <DB container>:/tmp/
 8. docker exec -it <DB container> bash
 9. mysql -u wikiuser -p my_wiki < /tmp/wiki.sql
+10. docker exec -it <wiki container> bash
+11. cd /var/www/wiki/maintenance; php update.php
 10. Check that the wiki appears with some contents and the default skin at http://localhost:8080/
 11. Copy the wiki-restarters-skin project using docker cp .\ <wiki container>:/var/www/html/skins/Chameleon/
 10. docker exec -it <wiki container> bash
