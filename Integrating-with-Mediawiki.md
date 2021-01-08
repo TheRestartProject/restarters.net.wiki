@@ -203,7 +203,9 @@ $wgServer = "http://wiki.restarters.test:8080";
 24. tar up the extensions folder from the live server and extract it in your container.
 25. Upgrade ApprovedRevs extension from https://www.mediawiki.org/wiki/Extension:Approved_Revs#Download.
 26. Hack these methods to be public:
-```includes/skins/BaseTemplate.php:        **public **function getFooterLinks( $option = null ) {
-includes/skins/Skin.php:        **public **function getFooterLinks(): array {```
+```
+includes/skins/BaseTemplate.php:        public function getFooterLinks( $option = null ) {
+includes/skins/Skin.php:        public function getFooterLinks(): array {
+```
 
 To log in, you need to go to http://localhost:8080/index.php/Special:UserLogin as SSO won't work.
