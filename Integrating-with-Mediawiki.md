@@ -175,10 +175,9 @@ CMD ["apache2-foreground"]
 11. cd /var/www/wiki/maintenance; php update.php
 12. Set wiki.restarters.test to 127.0.0.1 in your hosts file.
 13. Check that the wiki appears with some contents and the default skin at http://localhost:8080/
-14. Copy the wiki-restarters-skin project using docker cp .\ <wiki container>:/var/www/html/skins/Chameleon/
-15. docker exec -it <wiki container> bash
-17. apt-get update ; apt-get install vim wget unzip
-18. Edit composer.local.json and set it to:
+14. docker exec -it <wiki container> bash
+15. apt-get update ; apt-get install vim wget unzip
+16. Edit composer.local.json and set it to:
 ```
 {
   "require": {
@@ -186,11 +185,12 @@ CMD ["apache2-foreground"]
   }
 }
 ```
-19. wget https://getcomposer.org/composer-1.phar ; mv composer-1.phar composer.phar; php composer.phar install
-20. Save off LocalSettings.php - this means we have a reference of a working config for this mediawiki version.
-21. Copy https://github.com/TheRestartProject/wiki-utils/tree/master/deployment/LocalSettings.example.php to LocalSettings.php.  
-16. Correct any syntax errors and copy the $wgDB* settings from the version you installed.
-17. Set these:
+17. wget https://getcomposer.org/composer-1.phar ; mv composer-1.phar composer.phar; php composer.phar install
+18. Copy the wiki-restarters-skin project using docker cp .\ <wiki container>:/var/www/html/skins/chameleon/
+19. Save off LocalSettings.php - this means we have a reference of a working config for this mediawiki version.
+20. Copy https://github.com/TheRestartProject/wiki-utils/tree/master/deployment/LocalSettings.example.php to LocalSettings.php.  
+21. Correct any syntax errors and copy the $wgDB* settings from the version you installed.
+22. Set these:
 ```
 $wgDefaultSkin = "chameleon";
 $wgArticlePath = $wgScriptPath.'/index.php/$1'; 
@@ -199,7 +199,7 @@ $egChameleonLayoutFile = __DIR__.'/skins/chameleon/layouts/body.xml';
 $gCookieDomain = "restarters.test";
 $wgServer = "http://wiki.restarters.test:8080";
 ```
-18. tar up the extensions folder from the live server and extract it in your container.
-
+23. If migrating from an older MW version, check that we call ```addModuleScripts( 'skin.chameleon.jquery-sticky' )``` - the name of this method has changed.
+24. tar up the extensions folder from the live server and extract it in your container.
 
 To log in, you need to go to http://localhost:8080/index.php/Special:UserLogin as SSO won't work.
