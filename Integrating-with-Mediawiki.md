@@ -201,5 +201,6 @@ $wgServer = "http://wiki.restarters.test:8080";
 ```
 23. If migrating from an older MW version, check that we call ```addModuleScripts( 'skin.chameleon.jquery-sticky' )``` - the name of this method has changed.
 24. tar up the extensions folder from the live server and extract it in your container.
+25. Upgrade ApprovedRevs extension from https://www.mediawiki.org/wiki/Extension:Approved_Revs#Download.
 
 To log in, you need to go to http://localhost:8080/index.php/Special:UserLogin as SSO won't work.
