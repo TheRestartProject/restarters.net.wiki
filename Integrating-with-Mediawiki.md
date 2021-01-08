@@ -157,7 +157,7 @@ RUN set -eux; \
 CMD ["apache2-foreground"]
 ```
 2. docker-compose -f mediawiki.yml up
-3. (Can probably cut out some steps and go straight to restoring DB and copying LocalSettings) Go to http://localhost:8080 and go through setup.  Use the defaults except for 
+3. We will go through standard mediawiki install and database migration to ensure that we can do so, and so that we have a working LocalSettings.php for this version before customising it.  Go to http://localhost:8080 and go through setup.  Use the defaults except for 
 - database host of 'database'
 - database name of 'my_wiki'
 - database table prefix of 'mw_'
@@ -173,11 +173,12 @@ CMD ["apache2-foreground"]
 9. mysql -u wikiuser -p my_wiki < /tmp/wiki.sql
 10. docker exec -it <wiki container> bash
 11. cd /var/www/wiki/maintenance; php update.php
-10. Check that the wiki appears with some contents and the default skin at http://localhost:8080/
-11. Copy the wiki-restarters-skin project using docker cp .\ <wiki container>:/var/www/html/skins/Chameleon/
-10. docker exec -it <wiki container> bash
-11. apt-get update ; apt-get install vim wget unzip
-12. Edit composer.local.json and set it to:
+12. Set wiki.restarters.test to 127.0.0.1 in your hosts file.
+13. Check that the wiki appears with some contents and the default skin at http://localhost:8080/
+14. Copy the wiki-restarters-skin project using docker cp .\ <wiki container>:/var/www/html/skins/Chameleon/
+15. docker exec -it <wiki container> bash
+17. apt-get update ; apt-get install vim wget unzip
+18. Edit composer.local.json and set it to:
 ```
 {
   "require": {
@@ -185,12 +186,20 @@ CMD ["apache2-foreground"]
   }
 }
 ```
-13. wget https://getcomposer.org/composer-1.phar ; mv composer-1.phar composer.phar; php composer.phar install
-14. Connect to wiki on http://localhost:8080/ - now has some plausible content but the theme is still wrong.
-15. Copy https://github.com/TheRestartProject/wiki-utils/tree/master/deployment/LocalSettings.example.php to LocalSettings.php.  
+19. wget https://getcomposer.org/composer-1.phar ; mv composer-1.phar composer.phar; php composer.phar install
+20. Save off LocalSettings.php - this means we have a reference of a working config for this mediawiki version.
+21. Copy https://github.com/TheRestartProject/wiki-utils/tree/master/deployment/LocalSettings.example.php to LocalSettings.php.  
 16. Correct any syntax errors and copy the $wgDB* settings from the version you installed.
-17. set $wgDefaultSkin = "chameleon", $wgArticlePath = $wgScriptPath.'/index.php/$1'; add wfLoadSkin('chameleon'), set $egChameleonLayoutFile = __DIR__.'/skins/chameleon/layouts/body.xml';, set $gCookieDomain = "restarters.test";
+17. Set these:
+```
+$wgDefaultSkin = "chameleon";
+$wgArticlePath = $wgScriptPath.'/index.php/$1'; 
+wfLoadSkin('chameleon')
+$egChameleonLayoutFile = __DIR__.'/skins/chameleon/layouts/body.xml';
+$gCookieDomain = "restarters.test";
+$wgServer = "http://wiki.restarters.test:8080";
+```
 18. tar up the extensions folder from the live server and extract it in your container.
-19. Set wiki.restarters.test to 127.0.0.1 in your hosts file.
+
 
 To log in, you need to go to http://localhost:8080/index.php/Special:UserLogin as SSO won't work.
