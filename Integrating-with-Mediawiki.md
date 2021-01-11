@@ -205,6 +205,7 @@ $wgServer = "http://wiki.restarters.test:8080";
 26. Hack these methods to be public:
 ```
 includes/skins/BaseTemplate.php:        public function getFooterLinks( $option = null ) {
+includes/skins/BaseTemplate.php:        public function makeSearchInput( $attrs = [] ) {
 includes/skins/Skin.php:        public function getFooterLinks(): array {
 ```
 
