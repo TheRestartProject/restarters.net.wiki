@@ -78,6 +78,7 @@ git push live production
   - we should maybe remove the `production`, although I'm tempted to keep that as the place where we do npm build / composer installs while those are still in the source tree
 - `production` branch is pushed to live environment via a git push to the `live` remote.  See Server & Deployment details for more info.
 
+After pushing to production, log in to restarters.net and append new translations via translations manager.
 
 
 # TODO
