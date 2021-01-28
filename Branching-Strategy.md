@@ -12,7 +12,7 @@ Features and bug fixes are worked on on branches, and submitted via pull request
 
 If you have write access to the repo.
 
-- Developer creates a branch off of the `dev2` branch.
+- Developer creates a branch off of the `develop` branch.
 - Naming
   - begins with the name of the story in Jira, e.g DOT-1234, following by an underscore, following by short text reasonably indicative of which issue it relates to, in plain english.  
   - e.g. `DOT-1346_safari-timepicker`
@@ -21,7 +21,7 @@ If you have write access to the repo.
 - Once first round of dev is complete, a pull request is created against `dev2` from the feature branch
   - Code review discussion takes place on the PR.
   - Review requested from relevant other dev
-- When code review complete, merged in to the `dev2` branch
+- When code review complete, merged in to the `develop` branch
 
 ### External
 
@@ -37,7 +37,7 @@ We use hotfix branches off of master for this.
 # Releases/Deployment
 
 ## New approach based on git flow
-- changes completed and signed off in `dev2` go into a release branch for the sprint
+- changes completed and signed off in `develop` go into a release branch for the sprint
   - named `release/X.X.X`
   - this is created just before the end of the sprint, e.g. end of Monday before sprint finishes
   - only bug fixes and things related to release management done on this branch
