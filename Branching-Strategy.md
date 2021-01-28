@@ -36,7 +36,7 @@ We use hotfix branches off of master for this.
 
 # Releases/Deployment
 
-## New approach based on git flow
+## Preparing the release
 - changes completed and signed off in `develop` go into a release branch for the sprint
   - named `release/X.X.X`
   - this is created just before the end of the sprint, e.g. end of Monday before sprint finishes
@@ -57,8 +57,7 @@ git push --set-upstream origin release/X.X.X
 ```
 git checkout master
 git merge release/X.X.X
-TODO: ...tag
-TODO: ...delete
+git tag -a vX.X.X -m "Tagging vX.X.X"
 git checkout develop
 git merge master
 ```
