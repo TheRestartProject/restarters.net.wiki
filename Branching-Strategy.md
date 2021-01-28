@@ -71,14 +71,11 @@ npm run prod
 git add public resources 
 # Note: next step may fail with 'nothing to commit, working tree clean' if npm run prod didn't produce any changes
 git commit -m "Build assets" 
-```
-
-Quick smoke test at this point locally, to check top level sections look OK. (i.e. click through Fixometer, Events, Groups sections), and anything relevant to the specific release that might need an extra look at.
-
-```
 git push origin production
 git push live production
 ```
+
+Smoke test: to check top level sections look OK. (i.e. click through Fixometer, Events, Groups sections), and anything relevant to the specific release that might need an extra look at.
 
 Make sure `develop` has latest changes from `master` for our new sprint:
 ```
