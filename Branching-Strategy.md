@@ -64,6 +64,8 @@ git push origin master
 
 ## Pushing to production
 
+### From local machine
+
 ```
 git checkout production
 git merge master
@@ -74,11 +76,25 @@ git commit -m "Build assets"
 git push origin production
 git push live production
 ```
-NOTE: if any migrations have been added, these need to be made by logging on to the server and running `php artisan migrate` from the application folder.
 
-After pushing to production has finished, log in to restarters.net and append new translations via translations manager.
+### On server
 
-Smoke test: check top level sections look OK. (i.e. click through Fixometer, Events, Groups sections), and anything relevant to the specific release that might need an extra look at.
+- run migrations
+
+```
+cd /srv/users/serverpilot/apps/restarters/
+php artisan migrate # type 'yes' when prompted
+```
+
+### In application
+
+- translations
+
+- log in to restarters.net and append new translations via translations manager.
+
+### Smoke test
+
+Check top level sections look OK. (i.e. click through Fixometer, Events, Groups sections), and anything relevant to the specific release that might need an extra look at.
 
 ## Tidying up
 
