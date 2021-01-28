@@ -85,12 +85,13 @@ git push live production
 cd /srv/users/serverpilot/apps/restarters/
 php artisan migrate # type 'yes' when prompted
 ```
-
-### In application
-
 - translations
 
-- log in to restarters.net and append new translations via translations manager.
+Import newly added translations to the translation manager:
+
+```
+php artisan translations:import
+```
 
 ### Smoke test
 
