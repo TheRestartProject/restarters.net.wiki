@@ -44,6 +44,7 @@ We use hotfix branches off of master for this.
 
 ```
 git checkout develop
+git pull
 git checkout -b release/X.X.X
 git push --set-upstream origin release/X.X.X
 ```
