@@ -43,7 +43,7 @@ We use hotfix branches off of master for this.
   - only bug fixes and things related to release management done on this branch
 
 ```
-git checkout dev2
+git checkout develop
 git checkout -b release/X.X.X
 git push --set-upstream origin release/X.X.X
 ```
