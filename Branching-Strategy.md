@@ -74,10 +74,16 @@ git commit -m "Build assets"
 git push origin production
 git push live production
 ```
+NOTE: if any migrations have been added, these need to be made by logging on to the server and running `php artisan migrate` from the application folder.
 
-Smoke test: to check top level sections look OK. (i.e. click through Fixometer, Events, Groups sections), and anything relevant to the specific release that might need an extra look at.
+After pushing to production has finished, log in to restarters.net and append new translations via translations manager.
+
+Smoke test: check top level sections look OK. (i.e. click through Fixometer, Events, Groups sections), and anything relevant to the specific release that might need an extra look at.
+
+## Tidying up
 
 Make sure `develop` has latest changes from `master` for our new sprint:
+
 ```
 git checkout develop
 git merge master
@@ -89,12 +95,10 @@ git merge master
 
 - `production` branch is pushed to live environment via a git push to the `live` remote.  See Server & Deployment details for more info.
 
-After pushing to production, log in to restarters.net and append new translations via translations manager.
-
 
 # TODO
 
-- [ ] IN PROGRESS: rename `dev2` to `develop`
+- [X] IN PROGRESS: rename `dev2` to `develop`
 - [ ] Review if we want to do rebasing
   - "Utilizing git rebase during the review and merge stages of a feature branch will create enforce a cohesive Git history of feature merges." (https://www.atlassian.com/git/tutorials/comparing-workflows/feature-branch-workflow)
   - "But, if you’re partial to a linear history, it’s possible to rebase the feature onto the tip of master before executing the merge, resulting in a fast-forward merge." (https://www.atlassian.com/git/tutorials/comparing-workflows/feature-branch-workflow)
