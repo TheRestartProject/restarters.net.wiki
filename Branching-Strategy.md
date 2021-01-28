@@ -58,8 +58,7 @@ git push --set-upstream origin release/X.X.X
 git checkout master
 git merge release/X.X.X
 git tag -a vX.X.X -m "Tagging vX.X.X"
-git checkout develop
-git merge master
+git push origin vX.X.X
 ```
 
 ## Pushing to production
@@ -72,6 +71,12 @@ git add public resources
 git commit -m "Build assets"
 git push origin production
 git push live production
+```
+
+Make sure `develop` has latest changes from `master` for our new sprint:
+```
+git checkout develop
+git merge master
 ```
 
 - although git flow doesn't say anything about pushing to production, it would appear as if deployments are from from master
