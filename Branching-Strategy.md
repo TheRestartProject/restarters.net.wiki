@@ -59,6 +59,7 @@ git checkout master
 git merge release/X.X.X
 git tag -a vX.X.X -m "Tagging vX.X.X"
 git push origin vX.X.X
+git push origin master
 ```
 
 ## Pushing to production
