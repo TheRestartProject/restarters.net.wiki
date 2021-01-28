@@ -51,7 +51,7 @@ git push --set-upstream origin release/X.X.X
 - when `release/X.X.X` branch is ready, merge it in to `master`
     - tag it with with the version number
     - then delete the `release/X.X.X` branch
-    - master merged in to dev2 (to pick up any changes that were made only on the release branch)
+    - master merged in to develop (to pick up any changes that were made only on the release branch)
 
 ```
 git checkout master
