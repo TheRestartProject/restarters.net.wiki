@@ -59,7 +59,7 @@ git checkout master
 git merge release/X.X.X
 TODO: ...tag
 TODO: ...delete
-git checkout dev2
+git checkout develop
 git merge master
 ```
 
