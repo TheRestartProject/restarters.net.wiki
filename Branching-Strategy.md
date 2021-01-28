@@ -68,8 +68,9 @@ git push origin master
 git checkout production
 git merge master
 npm run prod
-git add public resources
-git commit -m "Build assets"
+git add public resources 
+# Note: next step may fail with 'nothing to commit, working tree clean' if npm run prod didn't produce any changes
+git commit -m "Build assets" 
 git push origin production
 git push live production
 ```
