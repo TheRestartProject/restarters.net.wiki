@@ -36,6 +36,8 @@ We use hotfix branches off of master for this.
 
 # Releases/Deployment
 
+The code on the live server is deployed by pushing to a "live" repo which lives on the live server under /var/repo/restarters.git.  You'll need to have set that up as a remote if you're doing this for the first time.
+
 ## Preparing the release
 - changes completed and signed off in `develop` go into a release branch for the sprint
   - named `release/X.X.X`
