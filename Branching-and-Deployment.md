@@ -32,8 +32,9 @@ If you have write access to the repo.
 We use hotfix branches off of master for this.
 * Create a branch as per above (see "if you work for Restart") off master.
 * Merge this branch into master.
-* Push to production as below.
-* ...
+* Push to production as below.  Consider whether or not to run the artisan migrate and translations section below; run iff needed.
+* Merge master into develop as below.
+* Run the smoke test as per below.
 
 # Releases/Deployment
 
