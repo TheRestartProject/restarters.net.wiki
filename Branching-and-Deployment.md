@@ -31,6 +31,7 @@ If you have write access to the repo.
 
 We use hotfix branches off of master for this.
 * Create a branch as per above (see "if you work for Restart") off master.
+* Merge this branch into master.
 * Push to production as below.
 * ...
 
