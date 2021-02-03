@@ -8,7 +8,7 @@ We are currently using a [Git Feature Branch Workflow](https://www.atlassian.com
 
 Features and bug fixes are worked on on branches, and submitted via pull requests.
 
-### Internal
+### If you work for Restart
 
 If you have write access to the repo.
 
@@ -23,16 +23,16 @@ If you have write access to the repo.
   - Review requested from relevant other dev
 - When code review complete, merged in to the `develop` branch
 
-### External
+### If you are helping out
 
 - via fork and pull request - see [Forking Workflow](https://www.atlassian.com/git/tutorials/comparing-workflows/forking-workflow).
 
 ## Urgent bugs
 
 We use hotfix branches off of master for this.
-
-- when done, merged into `master` and `develop`
-- and push to production too, if critical
+* Create a branch as per above (see "if you work for Restart") off master.
+* Push to production as below.
+* ...
 
 # Releases/Deployment
 
