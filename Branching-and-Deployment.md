@@ -35,6 +35,7 @@ We use hotfix branches off of master for this.
 * Push to production as below.  Consider whether or not to run the artisan migrate and translations section below; run iff needed.
 * Merge master into develop as below.
 * Run the smoke test as per below.
+* Notify whoever needs to know that the hotfix is now live via Slack (as well as Jira).
 
 # Releases/Deployment
 
