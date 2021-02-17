@@ -70,6 +70,9 @@ git push origin master
 ## Pushing to production
 
 ### From local machine
+This assumes you've already done something like this:
+
+`git remote add live ssh://restarters/var/repo/restarters.git`
 
 ```
 git checkout production
