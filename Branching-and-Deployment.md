@@ -74,6 +74,8 @@ git push origin master
 ```
 git checkout production
 git merge master
+cp .env.example .env
+php composer.phar install --no-dev
 npm install
 npm run prod
 git add public resources 
