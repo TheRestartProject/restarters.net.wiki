@@ -74,6 +74,7 @@ git push origin master
 ```
 git checkout production
 git merge master
+npm install
 npm run prod
 git add public resources 
 # Note: next step may fail with 'nothing to commit, working tree clean' if npm run prod didn't produce any changes
