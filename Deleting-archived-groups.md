@@ -23,5 +23,5 @@ If following all of the above, we are still sure the group should be deleted, th
 
 * ``DELETE FROM users_groups WHERE `group` = X;`` (should be a no-op given above).
 * `DELETE FROM group_network WHERE group_id = X;`
-* ``DELETE FROM grouptags_groups WHERE `group` = X;`
+* ``DELETE FROM grouptags_groups WHERE `group` = X;``
 * `DELETE FROM groups WHERE idgroups = X;`
