@@ -21,7 +21,7 @@ If following all of the above, we are still sure the group should be deleted, th
 * If there are any users shown, something has gone wrong, and we should check with the group host again.
 * Check for events: `SELECT * FROM events WHERE `group` = X;`.  As per above, we will fail the deletion if this returns events.  If it does, something has gone wrong, and we should check with the group host again.
 
-* `DELETE FROM users_groups WHERE group = X;` (should be a no-op given above).
+* `DELETE FROM users_groups WHERE 'group' = X;` (should be a no-op given above).
 * `DELETE FROM group_network WHERE group_id = X;`
 * `DELETE FROM grouptags_groups WHERE 'group' = X;`
 * `DELETE FROM groups WHERE idgroups = X;`
