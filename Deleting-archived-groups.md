@@ -1,4 +1,10 @@
-Occasionally we need to delete groups which have been created in error.  This is the process. It requires access to the database.
+# Background
+
+Occasionally we need to delete groups which have been created in error.  This is the process. 
+
+It requires access to the database.
+
+# Process
 
 * Check for users: `SELECT email FROM users INNER JOIN users_groups ON users.id = users_groups.user WHERE `group` = X;`
 * If there are any users shown, as the person who has asked us to delete the group if they are sure, and to remove the members first.
