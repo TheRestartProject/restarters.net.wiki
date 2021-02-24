@@ -12,4 +12,4 @@ It requires access to the database.
 * `DELETE FROM users_groups WHERE group = X;` (should be a no-op given above).
 * `DELETE FROM group_network WHERE group_id = X;`
 * `DELETE FROM grouptags_groups WHERE `group` = X;`
-* `DELETE FROM group WHERE id = x;`
+* `DELETE FROM group WHERE id = X;`
