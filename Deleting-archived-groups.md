@@ -25,3 +25,5 @@ If following all of the above, we are still sure the group should be deleted, th
 * `DELETE FROM group_network WHERE group_id = X;`
 * ``DELETE FROM grouptags_groups WHERE `group` = X;``
 * `DELETE FROM groups WHERE idgroups = X;`
+
+If the group is also part of one of the networks that pushes to our WordPress site at therestartproject.org, then a WordPress admin will also need to delete the group from there.
