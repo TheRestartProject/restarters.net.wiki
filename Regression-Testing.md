@@ -43,7 +43,3 @@ These are written in the Gherkin format, with the long-term intention of being a
 - can create a new group
 - can edit group details
 - can follow a group
-
-* Talk
-
-* Wiki
