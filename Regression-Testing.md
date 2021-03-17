@@ -25,9 +25,9 @@ These are written in the Gherkin format, with the long-term intention of being a
 
 # Fixometer
 
-- can see global stats
-- can see list of recorded items
-- able to filter list of items
+- [View global impact](https://github.com/TheRestartProject/restarters.net/blob/master/features/06-Fixometer/ViewGlobalImpact.feature)
+- [View list of items](https://github.com/TheRestartProject/restarters.net/blob/master/features/06-Fixometer/ViewAllItems.feature)
+- [Filter list of items](https://github.com/TheRestartProject/restarters.net/blob/master/features/06-Fixometer/FilterItems.feature)
   
 # Events
 
