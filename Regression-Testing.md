@@ -21,9 +21,7 @@ These are written in the Gherkin format, with the long-term intention of being a
 
 # Dashboard
 
-- see correct information for user types
-  - Host
-  - Restarter
+- [Dashboard](https://github.com/TheRestartProject/restarters.net/blob/master/features/03-Dashboard/Dashboard.feature)
 
 # Fixometer
 
