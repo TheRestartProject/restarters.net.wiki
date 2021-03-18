@@ -61,6 +61,7 @@ git push --set-upstream origin release/X.X.X
 
 ```
 git checkout master
+git pull
 git merge release/X.X.X
 git tag -a vX.X.X -m "Tagging vX.X.X"
 git push origin vX.X.X
