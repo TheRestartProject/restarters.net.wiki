@@ -32,14 +32,16 @@ These are written in the Gherkin format, with the long-term intention of being a
 # Events
 
 - [View my event listings](https://github.com/TheRestartProject/restarters.net/blob/master/features/04-Events/Listings/ViewMyEvents.feature)
-- can create a new event
-- can edit event details
-- can add devices to a past event
-- can RSVP to an event
+- Create a new event
+- Edit event details
+- RSVP to an event
+- View event details
+- Add devices to a past event
 
 # Groups
 
-- can view list of groups
-- can create a new group
-- can edit group details
-- can follow a group
+- View list of groups
+- Create new group
+- Edit group details
+- Follow a group
+- View group details (members, events, stats)
