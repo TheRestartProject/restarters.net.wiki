@@ -45,3 +45,9 @@ These are written in the Gherkin format, with the long-term intention of being a
 - Edit group details
 - Follow a group
 - View group details (members, events, stats)
+
+# Workbench
+
+- View Workbench dashboard
+- View CTA, stats, news, discussion
+- Click through to latest quest
