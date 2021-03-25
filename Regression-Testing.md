@@ -31,7 +31,7 @@ These are written in the Gherkin format, with the long-term intention of being a
   
 # Events
 
-- can view list of events
+- [View my event listings](https://github.com/TheRestartProject/restarters.net/blob/master/features/04-Events/Listings/ViewMyEvents.feature)
 - can create a new event
 - can edit event details
 - can add devices to a past event
