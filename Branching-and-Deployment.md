@@ -43,6 +43,8 @@ The code on the live server is deployed by pushing to a "live" repo which lives 
 ## Preparing the release
 
 ```
+git checkout develop
+git pull
 git checkout master
 git pull
 git merge develop
@@ -62,7 +64,7 @@ git merge master
 cp .env.example .env
 php composer.phar install --no-dev
 npm install
-npm run prod
+export NODE_OPTIONS=--max-old-space-size=8192; npm run prod
 git add public resources 
 # Note: next step may fail with 'nothing to commit, working tree clean' if npm run prod didn't produce any changes
 git commit -m "Build assets" 
