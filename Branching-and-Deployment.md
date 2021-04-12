@@ -90,7 +90,9 @@ php artisan translations:import
 
 ### Smoke test
 
-Check top level sections look OK. (i.e. click through Fixometer, Events, Groups sections), and anything relevant to the specific release that might need an extra look at.
+First check top level sections look OK. (i.e. click through Fixometer, Events, Groups sections), and anything relevant to the specific release that might need an extra look at.
+
+Then run through tests at https://github.com/TheRestartProject/restarters.net/wiki/Regression-Testing.
 
 ## Tidying up
 
