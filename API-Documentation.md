@@ -4,7 +4,9 @@ Access is provided via a token set against a particular user account.
 
 Please contact us if you would like to be provided with an access token.
 
-The base address of all endpoints is currently: `https://restarters.net/api/{access_token}`.
+The base address of all endpoints is currently: `https://restarters.net/api/`.
+
+The API token can be append as a query string parameter named `api_token`.
 
 # Available calls
 
@@ -12,13 +14,13 @@ All requests are GET requests, with no additional headers required.
 
 All responses are JSON formatted.
 
-## Group Tag
+## Network
 
 ### Groups for a given group tag
 
 #### Endpoint
 
-    /groups/group-tag
+    /groups/network
 
 Individual user accounts are given access to a specific group tag.
 
@@ -78,7 +80,7 @@ A list of groups that have been tagged with the corresponding group tag is retur
 
 #### Endpoint
 
-    /events/group-tag
+    /events/network
 
 Individual user accounts are given access to a specific group tag.
 
@@ -148,7 +150,7 @@ Dates are provided in YYYY-MM-DD format.
 e.g.
 
 ```
-/events/group-tag/2018-04-03/2019-08-04
+/events/network/2018-04-03/2019-08-04
 ```
 
 ## Individual groups
