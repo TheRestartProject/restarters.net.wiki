@@ -6,7 +6,7 @@ Please contact us if you would like to be provided with an access token.
 
 The base address of all endpoints is currently: `https://restarters.net/api/`.
 
-The API token can be append as a query string parameter named `api_token`.
+The API token can be appended as a query string parameter named `api_token`, or as part of the request payload, or as a `Bearer` token in the `Authorization` header of the request.
 
 # Available calls
 
