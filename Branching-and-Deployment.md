@@ -17,7 +17,7 @@ If you have write access to the repo.
   - begins with the name of the story in Jira, e.g DOT-1234, following by an underscore, following by short text reasonably indicative of which issue it relates to, in plain english.  
   - e.g. `DOT-1346_safari-timepicker`
 - Can push the branch to restarters.dev, and check out to that branch for someone to feature test - we have multiple app instances available to test features concurrently
-- Regularly (e.g. daily) merge dev2 in to the feature branch
+- Regularly (e.g. daily) merge develop in to the feature branch, so the feature branch doesn't diverge too far away
 - Once first round of dev is complete, a pull request is created against `dev2` from the feature branch
   - Code review discussion takes place on the PR.
   - Review requested from relevant other dev
