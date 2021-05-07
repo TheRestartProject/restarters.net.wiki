@@ -24,13 +24,12 @@ This is currently assuming Debian / Ubuntu.  Get in touch if you're trying on a 
 ## Install
 
 - Clone this repository
-`php composer.phar install`
-`npm install`
 - Copy .env.example -> .env
 - Edit .env
   - update DB settings to match your local DB
 - Edit /etc/hosts -> 127.0.0.1 restarters.test talk.restarters.test
-
+- `php composer.phar install`
+- `npm install`
 - Generate an app key: `php artisan key:generate`
 
 - Initialise the DB:
