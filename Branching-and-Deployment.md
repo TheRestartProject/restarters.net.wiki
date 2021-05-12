@@ -60,6 +60,7 @@ This assumes you've already done something like this:
 
 ```
 git checkout production
+git pull
 git merge master
 cp .env.example .env
 php composer.phar install --no-dev
