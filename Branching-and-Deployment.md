@@ -50,6 +50,7 @@ git pull
 git merge develop
 git push origin master
 ```
+This will trigger a build on [CircleCI](https://app.circleci.com/pipelines/github/TheRestartProject/restarters.net) - wait and check this works.
 
 ## Pushing to production
 
