@@ -4,7 +4,7 @@ This is currently assuming Debian / Ubuntu.  Get in touch if you're trying on a 
 
 ## Prerequisites
 
-- php
+- php v7.4
   - php-curl
   - php-mysql
   - php-xml
@@ -19,7 +19,8 @@ This is currently assuming Debian / Ubuntu.  Get in touch if you're trying on a 
   - give users permissions:
     - GRANT ALL PRIVILEGES ON restarters_db_test.* TO 'restarters'@'localhost';
     - GRANT ALL PRIVILEGES ON restarters_db_test.* TO 'tester'@'localhost';
-- npm
+- node v12
+- npm v6
 
 ## Install
 
