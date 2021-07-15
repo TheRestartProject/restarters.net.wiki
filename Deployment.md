@@ -70,7 +70,9 @@ Make sure `develop` has latest changes from `master` for our new sprint:
 
 ```
 git checkout develop
+git pull
 git merge master
+git push origin develop
 ```
 
 # Restore
