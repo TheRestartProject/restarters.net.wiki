@@ -85,8 +85,8 @@ sudo cp -r restarters.`date +"%Y-%m-%d"` restarters
 ```
 
 # TODO
-- `production` exists because it is currently the only place where we check in changes to the built assets (e.g. via npm build / composer installs)
-- ideally we remove `production`, but only after we have entirely removed built assets from the source tree
+- `production` branch functions as a 'build and deploy' branch.  It is where we check in changes to build assets (e.g. via npm build / composer installs etc).
+  - We need to remove vendor folder from other branches.
 
 
 
