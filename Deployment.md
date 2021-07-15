@@ -1,4 +1,4 @@
-The code on the live server is deployed by pushing to a "live" repo which lives on the live server under /var/repo/restarters.git.  You'll need to have set that up as a remote if you're doing this for the first time.
+The code on the live server is deployed by pushing to a "live" repo which lives on the live server under /var/repo/restarters.git.  You'll need to have set that up as a remote if you're doing this for the first time.  See internal Server & Deployment details for more info.
 
 ## Preparing the release
 
@@ -13,6 +13,14 @@ git push origin master
 This will trigger a build on [CircleCI](https://app.circleci.com/pipelines/github/TheRestartProject/restarters.net) - wait and check this works.
 
 ## Pushing to production
+
+*NOTE*: Lately we've had a few oddities occurring during push to production, related to vendor files.
+
+So for now, before pushing, take a backup on the server that we can easily restore to if something goes wrong:
+
+```
+sudo cp -r restarters restarters.`date +"%Y-%m-%d"`
+```
 
 ### From local machine
 This assumes you've already done something like this:
@@ -65,9 +73,18 @@ git checkout develop
 git merge master
 ```
 
-- although git flow doesn't say anything about pushing to production, it would appear as if deployments are from from master
-  - `production` exists because it is currently the only place where we check in changes to the built assets (e.g. via npm build / composer installs)
-  - ideally we remove `production`, but only after we have entirely removed built assets from the source tree
+# Restore
 
-- `production` branch is pushed to live environment via a git push to the `live` remote.  See Server & Deployment details for more info.
+If something went wrong during deployment of code (and assuming you took the folder backup earlier):
+
+```
+sudo mv restarters restarters.broken
+sudo cp -r restarters.`date +"%Y-%m-%d"` restarters 
+```
+
+# TODO
+- `production` exists because it is currently the only place where we check in changes to the built assets (e.g. via npm build / composer installs)
+- ideally we remove `production`, but only after we have entirely removed built assets from the source tree
+
+
 
