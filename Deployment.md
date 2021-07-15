@@ -1,4 +1,4 @@
-The code on the live server is deployed by pushing to a "live" repo which lives on the live server under /var/repo/restarters.git.  You'll need to have set that up as a remote if you're doing this for the first time.  See internal Server & Deployment details for more info.
+The code on the live server is deployed by pushing to a "live" repo which lives on the live server under /var/repo/restarters.git.  You'll need to have set that up as a remote if you're doing this for the first time.  See internal Server & Deployment doc for more info.
 
 ## Preparing the release
 
