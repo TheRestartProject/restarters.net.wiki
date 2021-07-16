@@ -59,6 +59,10 @@ Import newly added translations to the translation manager:
 php artisan translations:import
 ```
 
+- .env
+
+If any new values flagged for addition from diff step earlier on, add them in to .env.
+
 ### Smoke test
 
 First check top level sections look OK. (i.e. click through Fixometer, Events, Groups sections), and anything relevant to the specific release that might need an extra look at.
