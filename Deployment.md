@@ -31,6 +31,7 @@ This assumes you've already done something like this:
 git checkout production
 git pull
 git merge master
+# This next line here to avoid cryptic build error first time building on prod.
 cp .env.example .env
 php composer.phar install --no-dev
 npm install
