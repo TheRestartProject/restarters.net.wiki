@@ -31,8 +31,8 @@ This assumes you've already done something like this:
 git checkout production
 git pull
 git merge master
-# This next line here to avoid cryptic build error first time building on prod.
-cp .env.example .env
+# Do a diff to check if any new .env values need setting up on prod - if so, they will need to be added manually.
+<diff-tool-of-choice> .env.example .env
 php composer.phar install --no-dev
 npm install
 export NODE_OPTIONS=--max-old-space-size=8192; npm run prod
