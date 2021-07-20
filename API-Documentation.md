@@ -16,7 +16,7 @@ All responses are JSON formatted.
 
 ## Network
 
-### Groups for a given group tag
+### Groups for a network
 
 #### Endpoint
 
@@ -76,8 +76,7 @@ A list of groups that have been tagged with the corresponding group tag is retur
 }
 ```
 
-### Events for a given group tag
-
+### Events for a networks
 #### Endpoint
 
     /events/network
