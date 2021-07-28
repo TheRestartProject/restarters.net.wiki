@@ -41,6 +41,9 @@ git add public resources vendor composer.lock composer.json package.json package
 # Note: next step may fail with 'nothing to commit, working tree clean' if npm run prod didn't produce any changes
 git commit -m "Build assets" 
 git push origin production
+```
+This will trigger a CircleCI build.  Wait for that to complete.
+```
 git push live production
 ```
 
