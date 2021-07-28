@@ -19,6 +19,7 @@ This will trigger a build on [CircleCI](https://app.circleci.com/pipelines/githu
 So for now, before pushing, take a backup on the server that we can easily restore to if something goes wrong:
 
 ```
+cd /srv/users/serverpilot/apps
 sudo cp -r restarters restarters.`date +"%Y-%m-%d"`
 ```
 
