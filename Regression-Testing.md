@@ -1,4 +1,4 @@
-Critical tests to check against https://restarters.dev after each release.
+Critical tests to check against https://restarters.dev once a sprint.
 
 At present, these must be tested manually.  Each links to a feature specification file that can be followed manually to perform the test.
 
