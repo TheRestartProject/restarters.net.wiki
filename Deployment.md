@@ -26,10 +26,11 @@ cd /srv/users/serverpilot/apps
 sudo cp -r restarters restarters.`date +"%Y-%m-%d"`
 ```
 
-### From local machine
-This assumes you've already done something like this:
+### Build and deploy steps from local machine
 
-`git remote add live ssh://restarters/var/repo/restarters.git`
+We have a `production` that functions as a build and deploy branch.  Assets and dependencies are built and installed locally (e.g. via npm build / composer installs etc) and committed to this branch in order to get pushed to production.  We don't build on production.  These assets and dependencies are not checked in to other branches.
+
+(Note: in order to push to the production server, you will already need to have set it up as a remote.  e.g. `git remote add live ssh://restarters/var/repo/restarters.git`.)
 
 ```
 git checkout production
@@ -95,10 +96,6 @@ If something went wrong during deployment of code (and assuming you took the fol
 sudo mv restarters restarters.broken
 sudo cp -r restarters.`date +"%Y-%m-%d"` restarters 
 ```
-
-# TODO
-- `production` branch functions as a 'build and deploy' branch.  It is where we check in changes to build assets (e.g. via npm build / composer installs etc).
-  - We need to remove vendor folder from other branches.
 
 
 
