@@ -28,7 +28,7 @@ sudo cp -r restarters restarters.`date +"%Y-%m-%d"`
 
 ### Build and deploy steps from local machine
 
-We have a `production` that functions as a build and deploy branch.  Assets and dependencies are built and installed locally (e.g. via npm build / composer installs etc) and committed to this branch in order to get pushed to production.  We don't build on production.  These assets and dependencies are not checked in to other branches.
+We have a `production` branch that functions as a build and deploy branch.  Assets and dependencies are built and installed locally (e.g. via npm build / composer installs etc) and committed to this branch in order to get pushed to production.  We don't build on production.  These assets and dependencies are not checked in to other branches.
 
 (Note: in order to push to the production server, you will already need to have set it up as a remote.  e.g. `git remote add live ssh://restarters/var/repo/restarters.git`.)
 
