@@ -14,7 +14,7 @@ This will trigger a build on [CircleCI](https://app.circleci.com/pipelines/githu
 
 ## Pushing to production
 
-### Build and deploy steps from local machine
+### Build the release on local machine
 
 We have a `production` branch that functions as a build and deploy branch.  Assets and dependencies are built and installed locally (e.g. via npm build / composer installs etc) and committed to this branch in order to get pushed to production.  We don't build on production.  These assets and dependencies are not checked in to other branches.
 
@@ -48,7 +48,7 @@ cd /srv/users/serverpilot/apps
 sudo cp -r restarters restarters.`date +"%Y-%m-%d"`
 ```
 
-### Push to live
+### Deploy code to live
 
 ```
 git push live production
@@ -74,7 +74,7 @@ php artisan translations:import
 
 If any new values flagged for addition from diff step earlier on, add them in to .env.
 
-### Smoke test
+## Smoke tests
 
 First check top level sections look OK. (i.e. click through Fixometer, Events, Groups sections), and anything relevant to the specific release that might need an extra look at.
 
