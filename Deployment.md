@@ -14,18 +14,6 @@ This will trigger a build on [CircleCI](https://app.circleci.com/pipelines/githu
 
 ## Pushing to production
 
-### Pre-release backup
-
-*NOTE*: Lately we've had a few oddities occurring during push to production, related to vendor files.
-
-So for now, before pushing, take a backup on the server that we can easily restore to if something goes wrong:
-
-```
-ssh restarters
-cd /srv/users/serverpilot/apps
-sudo cp -r restarters restarters.`date +"%Y-%m-%d"`
-```
-
 ### Build and deploy steps from local machine
 
 We have a `production` branch that functions as a build and deploy branch.  Assets and dependencies are built and installed locally (e.g. via npm build / composer installs etc) and committed to this branch in order to get pushed to production.  We don't build on production.  These assets and dependencies are not checked in to other branches.
@@ -47,6 +35,21 @@ git commit -m "Build assets"
 git push origin production
 ```
 This will trigger a CircleCI build.  Wait for that to complete.
+
+### Pre-release backup
+
+*NOTE*: Lately we've had a few oddities occurring during push to production, related to vendor files.
+
+So for now, before pushing, take a backup on the server that we can easily restore to if something goes wrong:
+
+```
+ssh restarters
+cd /srv/users/serverpilot/apps
+sudo cp -r restarters restarters.`date +"%Y-%m-%d"`
+```
+
+### Push to live
+
 ```
 git push live production
 ```
