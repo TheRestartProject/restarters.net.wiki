@@ -80,6 +80,8 @@ First check top level sections look OK. (i.e. click through Fixometer, Events, G
 
 Then run through tests at https://github.com/TheRestartProject/restarters.net/wiki/Regression-Testing.
 
+Monitor Sentry over the next couple of hours to spot any sudden breakages.
+
 ## Tidying up
 
 Make sure `develop` has latest changes from `master` for our new sprint:
