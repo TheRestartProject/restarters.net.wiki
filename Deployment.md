@@ -28,7 +28,7 @@ git merge master
 <diff-tool-of-choice> .env.example .env
 php composer.phar install --no-dev
 npm install
-export NODE_OPTIONS=--max-old-space-size=8192; npm run prod
+export NODE_OPTIONS=--max-old-space-size=8192; npm rebuild node-sass; npm run prod
 git add public resources vendor node_modules composer.lock composer.json package.json package-lock.json
 # Note: next step may fail with 'nothing to commit, working tree clean' if npm run prod didn't produce any changes
 git commit -m "Build assets" 
