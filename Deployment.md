@@ -60,14 +60,14 @@ git push live production
 
 ```
 cd /srv/users/serverpilot/apps/restarters/
-php artisan migrate # type 'yes' when prompted
+php7.4 artisan migrate # type 'yes' when prompted
 ```
 - translations
 
 Import newly added translations to the translation manager:
 
 ```
-php artisan translations:import
+php7.4 artisan translations:import
 ```
 
 - .env
