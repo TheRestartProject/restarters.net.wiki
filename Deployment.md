@@ -61,6 +61,7 @@ git push live production
 ```
 cd /srv/users/serverpilot/apps/restarters/
 php7.4 artisan migrate # type 'yes' when prompted
+php7.4 artisan view:clear
 ```
 - translations
 
