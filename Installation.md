@@ -12,13 +12,15 @@ This is currently assuming Debian / Ubuntu.  Get in touch if you're trying on a 
   - php-intl
 - mysql/mariadb
   - and create a database:
-    - CREATE DATABASE restarters_db_test
+    - `CREATE DATABASE restarters_db_test`
   - add users:
-    - CREATE USER 'restarters'@'localhost' IDENTIFIED BY 's3cr3t'; 
-    - CREATE USER 'tester'@'localhost' IDENTIFIED BY 'tester';
+    - `CREATE USER 'restarters'@'localhost' IDENTIFIED BY 's3cr3t';`
+    - `CREATE USER 'tester'@'localhost' IDENTIFIED BY 'tester';`
   - give users permissions:
-    - GRANT ALL PRIVILEGES ON restarters_db_test.* TO 'restarters'@'localhost';
-    - GRANT ALL PRIVILEGES ON restarters_db_test.* TO 'tester'@'localhost';
+    - `GRANT ALL PRIVILEGES ON restarters_db_test.* TO 'restarters'@'localhost';`
+    - `GRANT ALL PRIVILEGES ON restarters_db_test.* TO 'tester'@'localhost';`
+  - load timezone info:
+    - `mysql_tzinfo_to_sql /usr/share/zoneinfo | mysql -u root mysq`
 - node v12
 - npm v6
 
