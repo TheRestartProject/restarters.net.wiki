@@ -22,13 +22,11 @@ All responses are JSON formatted.
 
     /groups/network
 
-Individual user accounts are given access to a specific group tag.
-
-If you are a repair network, get in touch to find out what the id of your group tag is.
+Individual API accounts are scoped to have access to a specific network.
 
 #### Payload
 
-A list of groups that have been tagged with the corresponding group tag is returned.
+A list of groups that are associated with the network of the API user is returned.
 
 ``` json
 {
@@ -81,13 +79,11 @@ A list of groups that have been tagged with the corresponding group tag is retur
 
     /events/network
 
-Individual user accounts are given access to a specific group tag.
-
-There should be one group tag per repair network.
+Individual API accounts are scoped to have access to a specific network.
 
 #### Payload
 
-A list of events that belong to groups with the given group tag is returned.
+A list of events that are associated with the network of the API user is returned.
 
 ``` json
 {
@@ -142,7 +138,7 @@ A list of events that belong to groups with the given group tag is returned.
 
 ### Filtering by date range
 
-The group and event endpoints for a group tag can be filtered by a date range from which to bring back events.
+The group and event endpoints can be filtered by a date range from which to bring back events.
 
 Dates are provided in YYYY-MM-DD format.
 
@@ -156,7 +152,7 @@ e.g.
 
 ### Endpoint
 
-    /group/{group_id}
+    /groups/{group_id}
     
 #### Payload
 
@@ -206,7 +202,7 @@ e.g.
 
 ### Endpoint
 
-    /event/{event_id}
+    /events/{event_id}
 
 ### Payload
 
