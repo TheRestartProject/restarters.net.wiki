@@ -135,17 +135,37 @@ A list of events that are associated with the network of the API user is returne
 }
 ```
 
+### Network stats
 
-### Filtering by date range
+#### Endpoint
 
-The group and event endpoints can be filtered by a date range from which to bring back events.
+    /networks/<id>/stats
 
-Dates are provided in YYYY-MM-DD format.
+#### Payload
 
-e.g.
-
-```
-/events/network/2018-04-03/2019-08-04
+``` json
+{
+  "co2_powered": 342362.3149009895,
+  "co2_unpowered": 19840.09958208004,
+  "co2_total": 362202.41448306973,
+  "waste_powered": 20396.837,
+  "waste_unpowered": 3316.199999999999,
+  "waste_total": 23713.037000000008,
+  "fixed_devices": 8794,
+  "fixed_powered": 7568,
+  "fixed_unpowered": 1226,
+  "repairable_devices": 3715,
+  "dead_devices": 2665,
+  "unknown_repair_status": 125,
+  "devices_powered": 13774,
+  "devices_unpowered": 1525,
+  "no_weight_powered": 242,
+  "no_weight_unpowered": 134,
+  "participants": 14202,
+  "volunteers": 6523,
+  "hours_volunteered": 33000,
+  "parties": 1548
+}
 ```
 
 ## Individual groups
