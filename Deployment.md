@@ -73,7 +73,11 @@ php7.4-sp artisan translations:import
 
 - .env
 
-If any new values flagged for addition from diff step earlier on, add them in to .env.
+If any new values flagged for addition from diff step earlier on, add them in to .env.  
+
+- `queue:listen`
+
+kill the `queue:listen` process.  Monit will restart it.
 
 ## Smoke tests
 
