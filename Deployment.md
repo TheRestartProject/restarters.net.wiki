@@ -75,9 +75,7 @@ php7.4-sp artisan translations:import
 
 If any new values flagged for addition from diff step earlier on, add them in to .env.  
 
-- `queue:listen`
-
-kill the `queue:listen` process.  Monit will restart it.
+- `php artisan queue:restart` (this will automatically be restarted)
 
 ## Smoke tests
 
