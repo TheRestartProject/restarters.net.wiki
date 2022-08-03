@@ -75,7 +75,7 @@ php7.4-sp artisan translations:import
 
 If any new values flagged for addition from diff step earlier on, add them in to .env.  
 
-- `php artisan queue:restart` (this will automatically be restarted)
+- `php artisan queue:restart` 
 
 ## Smoke tests
 
