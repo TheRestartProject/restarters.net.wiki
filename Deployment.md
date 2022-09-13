@@ -72,6 +72,12 @@ Import newly added translations to the translation manager:
 php7.4-sp artisan translations:import
 ```
 
+Generate new API docs:
+
+```
+php7.4-sp artisan l5-swagger:generate`
+```
+
 - .env
 
 If any new values flagged for addition from diff step earlier on, add them in to .env.  
