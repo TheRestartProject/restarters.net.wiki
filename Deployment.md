@@ -75,7 +75,7 @@ php7.4-sp artisan translations:import
 Generate new API docs:
 
 ```
-php7.4-sp artisan l5-swagger:generate`
+php7.4-sp artisan l5-swagger:generate
 ```
 
 - .env
