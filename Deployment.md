@@ -77,6 +77,7 @@ Generate new API docs:
 
 ```
 php7.4-sp artisan l5-swagger:generate
+chown -R serverpilot:serverpilot storage/api-docs
 ```
 
 - .env
