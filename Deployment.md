@@ -85,6 +85,7 @@ If any new values flagged for addition from diff step earlier on, add them in to
 
 - `php artisan queue:restart` 
 
+
 ## Smoke tests
 
 First check top level sections look OK. (i.e. click through Fixometer, Events, Groups sections), and anything relevant to the specific release that might need an extra look at.
@@ -103,6 +104,8 @@ git pull
 git merge master
 git push origin develop
 ```
+
+Publish a new release at https://github.com/TheRestartProject/restarters.net/releases
 
 # Restore
 
