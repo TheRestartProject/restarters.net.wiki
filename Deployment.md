@@ -30,7 +30,6 @@ php composer.phar install --no-dev
 npm install
 export NODE_OPTIONS=--max-old-space-size=8192; npm rebuild node-sass; npm run prod
 php artisan l5-swagger:generate
-chown -R serverpilot:serverpilot storage/api-docs
 git add public resources vendor node_modules composer.lock composer.json package.json package-lock.json storage/api-docs/api-docs.json
 # Note: next step may fail with 'nothing to commit, working tree clean' if npm run prod didn't produce any changes
 git commit -m "Build assets" 
