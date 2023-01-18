@@ -28,6 +28,7 @@ git merge master
 <diff-tool-of-choice> .env.example .env
 php composer.phar install --no-dev
 npm install
+php artisan lang:js --no-lib resources/js/translations.js
 export NODE_OPTIONS=--max-old-space-size=8192; npm rebuild node-sass; npm run prod
 php artisan l5-swagger:generate
 git add public resources vendor node_modules composer.lock composer.json package.json package-lock.json storage/api-docs/api-docs.json
