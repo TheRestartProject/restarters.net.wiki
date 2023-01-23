@@ -4,7 +4,7 @@ This is currently assuming Debian / Ubuntu.  Get in touch if you're trying on a 
 
 ## Prerequisites
 
-- php v7.4
+- php v8.2
   - php-curl
   - php-mysql
   - php-xml
