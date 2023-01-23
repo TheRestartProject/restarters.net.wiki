@@ -70,13 +70,13 @@ php7.4-sp artisan view:clear
 Import newly added translations to the translation manager:
 
 ```
-php7.4-sp artisan translations:import
+php8.2-sp artisan translations:import
 ```
 
 Generate new API docs:
 
 ```
-php7.4-sp artisan l5-swagger:generate
+php8.2-sp artisan l5-swagger:generate
 chown -R serverpilot:serverpilot storage/api-docs
 ```
 
