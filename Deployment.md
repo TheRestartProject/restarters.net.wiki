@@ -84,7 +84,7 @@ chown -R serverpilot:serverpilot storage/api-docs
 
 If any new values flagged for addition from diff step earlier on, add them in to .env.  
 
-- `php artisan queue:restart` 
+- `php8.2-sp artisan queue:restart` 
 
 
 ## Smoke tests
