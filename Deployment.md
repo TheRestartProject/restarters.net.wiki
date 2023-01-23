@@ -62,8 +62,8 @@ git push live production
 
 ```
 cd /srv/users/serverpilot/apps/restarters/
-echo yes | php7.4-sp artisan migrate
-php7.4-sp artisan view:clear
+echo yes | php8.2-sp artisan migrate
+php8.2-sp artisan view:clear
 ```
 - translations
 
