@@ -2,6 +2,8 @@
 
 This is currently assuming Ubuntu 22.04.  Get in touch if you're trying on a different OS!
 
+If you have problems with this, the CircleCI `config.yml` file is a good reference.
+
 ## Prerequisites
 
 - php v8.2
