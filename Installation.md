@@ -1,6 +1,6 @@
 # Basic setup
 
-This is currently assuming Debian / Ubuntu.  Get in touch if you're trying on a different OS!
+This is currently assuming Ubuntu 22.04.  Get in touch if you're trying on a different OS!
 
 ## Prerequisites
 
