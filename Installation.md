@@ -10,6 +10,7 @@ This is currently assuming Ubuntu 22.04.  Get in touch if you're trying on a dif
   - php-xml
   - php-xmlrpc
   - php-intl
+- node 18
 - mysql/mariadb
   - and create a database:
     - `CREATE DATABASE restarters_db_test`
