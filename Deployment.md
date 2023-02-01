@@ -86,6 +86,9 @@ If any new values flagged for addition from diff step earlier on, add them in to
 
 - `php8.2-sp artisan queue:restart` 
 
+Take the server out of maintenance:
+
+- rm storage/framework/down
 
 ## Smoke tests
 
