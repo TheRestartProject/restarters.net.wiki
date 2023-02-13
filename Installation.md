@@ -24,8 +24,8 @@ If you have problems with this, the CircleCI `config.yml` file is a good referen
     - `GRANT ALL PRIVILEGES ON restarters_db_test.* TO 'tester'@'localhost';`
   - load timezone info:
     - `mysql_tzinfo_to_sql /usr/share/zoneinfo | mysql -u root mysq`
-- node v12
-- npm v6
+- node v18.14.0
+- npm v9.3.1
 
 ## Install
 
