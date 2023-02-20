@@ -88,7 +88,7 @@ If any new values flagged for addition from diff step earlier on, add them in to
 
 Take the server out of maintenance:
 
-- rm storage/framework/down
+- `rm storage/framework/down`
 
 ## Smoke tests
 
