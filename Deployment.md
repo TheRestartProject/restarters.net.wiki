@@ -26,7 +26,7 @@ git pull
 git merge master
 # Do a diff to check if any new .env values need setting up on prod - if so, they will need to be added manually.
 <diff-tool-of-choice> .env.example .env
-php composer.phar install --no-dev
+composer install --no-dev
 npm install
 php artisan lang:js --no-lib resources/js/translations.js
 export NODE_OPTIONS=--max-old-space-size=8192; npm rebuild node-sass; npm run prod
