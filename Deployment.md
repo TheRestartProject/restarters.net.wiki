@@ -40,9 +40,7 @@ This will trigger a CircleCI build.  Wait for that to complete.
 
 ### Pre-release backup
 
-*NOTE*: Lately we've had a few oddities occurring during push to production, related to vendor files.
-
-So for now, before pushing, take a backup on the server that we can easily restore to if something goes wrong:
+Before we push to production, take a backup on the server that we can easily restore to if something goes wrong:
 
 ```
 ssh restarters
