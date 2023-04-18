@@ -116,9 +116,9 @@ Things to check if you get a white screen of death.
 * Have a look in the log files to get an idea what the issue is.
   * e.g. `view /srv/users/serverpilot/log/restarters/restarters_php8.2.error.log`
 * Try clearing various caches (see e.g. https://stackoverflow.com/a/54334729)
-  * `php artisan cache:clear`
+  * `php8.2-sp artisan cache:clear`
   * `rm -rf bootstrap/cache/*.php`
-  * `php artisan optimize:clear`
+  * `php8.2-sp artisan optimize:clear`
 
 
 # Restore
