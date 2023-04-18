@@ -40,7 +40,7 @@ This will trigger a CircleCI build.  Wait for that to complete.
 
 ### Pre-release backup
 
-Before we push to production, take a backup on the server that we can easily restore to if something goes wrong:
+**IMPORTANT!**: Before pushing to production, take a backup of the code folder on the server that we can easily restore to if something goes wrong:
 
 ```
 ssh restarters
@@ -109,9 +109,21 @@ git push origin develop
 
 Publish a new release at https://github.com/TheRestartProject/restarters.net/releases
 
+# Troubleshooting
+
+Things to check if you get a white screen of death.
+
+* Have a look in the log files to get an idea what the issue is.
+  * e.g. `view /srv/users/serverpilot/log/restarters/restarters_php8.2.error.log`
+* Try clearing various caches (see e.g. https://stackoverflow.com/a/54334729)
+  * `php artisan cache:clear`
+  * `rm -rf bootstrap/cache/*.php`
+  * `php artisan optimize:clear`
+
+
 # Restore
 
-If something went wrong during deployment of code (and assuming you took the folder backup earlier):
+If something went wrong during deployment of code and you can't resolve it, revert back to the folder backup you took earlier:
 
 ```
 sudo mv restarters restarters.broken
