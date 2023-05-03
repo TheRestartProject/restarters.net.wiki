@@ -12,7 +12,6 @@ If you have problems with this, the CircleCI `config.yml` file is a good referen
   - php-xml
   - php-xmlrpc
   - php-intl
-- node 18
 - mysql/mariadb
   - and create a database:
     - `CREATE DATABASE restarters_db_test`
